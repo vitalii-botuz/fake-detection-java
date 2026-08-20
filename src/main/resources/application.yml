@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: fake-detection
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/fake_detection
+    username: postgres
+    password: XZ924POyZX
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:12384723948723987293587293857293857238952759827592759345}
