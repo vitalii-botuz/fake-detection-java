@@ -1,9 +1,11 @@
 package com.fakedetection.controller;
 
 import com.fakedetection.dto.AddTransactionRequest;
+import com.fakedetection.dto.PaymentRequest;
 import com.fakedetection.dto.UpdateTransactionRequest;
 import com.fakedetection.entity.Transaction;
 import com.fakedetection.service.TransactionService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -73,5 +75,30 @@ public class TransactionController {
         transactionService.deleteTransaction(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/payment")
+    public ResponseEntity<?> processPayment(
+            @Valid @RequestBody PaymentRequest request
+    ) {
+
+        boolean success =
+                transactionService.processPayment(request);
+
+        if (success) {
+            return ResponseEntity.ok(
+                    java.util.Map.of(
+                            "success", true,
+                            "message", "Payment successful"
+                    )
+            );
+        }
+
+        return ResponseEntity.ok(
+                java.util.Map.of(
+                        "success", false,
+                        "message", "Failed to process payment"
+                )
+        );
     }
 }

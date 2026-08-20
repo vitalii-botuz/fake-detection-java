@@ -21,3 +21,8 @@ server:
 
 jwt:
   secret: ${JWT_SECRET:12384723948723987293587293857293857238952759827592759345}
+
+liqpay:
+  public-key: sandbox_i75123791774
+  private-key: sandbox_fTEu3FzCb2OrfKVvt9EflDRC8PxTCB73b1QsYsxK
+  api-url: https://www.liqpay.ua/api/request
